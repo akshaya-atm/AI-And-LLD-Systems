@@ -1,0 +1,143 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#faf5ea;color:#1c1a17;font-family:'Spectral',Georgia,serif}
+a{color:#2c4fd0;text-decoration:none}
+a:hover{color:#c22f3d}
+input,select,button{font-family:inherit}
+select{appearance:none;-webkit-appearance:none;border-radius:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(227,164,28,.4)}50%{box-shadow:0 0 0 8px rgba(227,164,28,0)}}
+
+.topbar{background:#1d2340;color:#efe9db;display:flex;align-items:center;justify-content:space-between;padding:12px 32px}
+.brand{display:flex;align-items:center;gap:14px}
+.wordmark{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;letter-spacing:0.08em}
+.tagline{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.22em;color:#9fb0dd}
+
+.container{max-width:1140px;margin:0 auto;padding:34px 32px 80px}
+.hero{text-align:center;padding:10px 0 4px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;margin:10px 0 0;line-height:1.1}
+.hero .sub{font-size:15px;color:#6b6455;font-style:italic;margin:8px 0 0}
+
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#8a8069}
+.motion-block{margin:40px auto 0;max-width:840px}
+.motion-block input{width:100%;margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:27px;font-style:italic;font-weight:500;padding:10px 2px;border:none;border-bottom:1.5px solid #c9c1ad;background:transparent;outline:none;color:#1c1a17}
+.motion-block input:focus{border-bottom-color:#2c4fd0}
+
+.arena{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);gap:24px;align-items:start;margin-top:46px}
+.panel{border:1px solid #d8d0bc;background:#fffdf6;padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #e4ddcb;padding-bottom:12px}
+.side-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;font-weight:500}
+.side-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#6b6455}
+.side-sub .pro{color:#2c4fd0;font-weight:600}
+.side-sub .con{color:#c22f3d;font-weight:600}
+.versus{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:70px}
+.versus .rule{width:1px;height:52px;background:#c9c1ad}
+.versus .vs{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:34px;color:#b8830e}
+
+.debater-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.debater-card{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #ddd6c3;background:#fff;text-align:left;font-size:inherit}
+.debater-card .avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;background:#9a917c;color:#faf5ea;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:18px}
+.debater-card .debater-name{display:block;font-weight:600;font-size:14px}
+.debater-card .model-name{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8a8069;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.debater-card .debater-info{min-width:0}
+.debater-card.taken{opacity:0.35;cursor:default}
+.debater-grid.for-motion .debater-card.selected{border-color:#2c4fd0;background:rgba(44,79,208,0.08)}
+.debater-grid.for-motion .debater-card.selected .avatar{background:#2c4fd0}
+.debater-grid.against-motion .debater-card.selected{border-color:#c22f3d;background:rgba(194,47,61,0.08)}
+.debater-grid.against-motion .debater-card.selected .avatar{background:#c22f3d}
+
+.chip-label{margin:18px 0 10px;letter-spacing:0.2em;font-size:10.5px}
+.human-name-input{width:100%;margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;padding:8px 2px;border:none;border-bottom:1.5px solid #c9c1ad;background:transparent;outline:none;color:#1c1a17}
+.human-name-input:focus{border-bottom-color:#e3a41c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #cfc7b2;background:transparent;color:#5d5748;border-radius:999px;padding:5px 13px;font-size:12.5px;cursor:pointer}
+.chip.selected{border-color:#1d2340;background:#1d2340;color:#efe9db}
+
+.officials{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.officials select{width:100%;margin-top:16px;padding:10px 12px;border:1px solid #c9c1ad;background:#fff;font-size:14px;color:#1c1a17;cursor:pointer}
+.judges{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.judges label{display:flex;align-items:center;gap:12px}
+.judges select{flex:1;margin-top:0;padding:9px 12px;font-size:13.5px}
+.judge-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#b8830e;width:64px;flex-shrink:0}
+
+.launch-row{display:flex;align-items:center;justify-content:center;gap:40px;margin-top:44px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:32px;height:32px;border:1px solid #c9c1ad;background:#fff;font-size:16px;cursor:pointer;color:#1c1a17}
+#rounds-value{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;width:22px;text-align:center}
+.primary{background:#1d2340;color:#efe9db;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;letter-spacing:0.08em;padding:14px 48px;border:none;cursor:pointer}
+
+.debate-topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #d8d0bc;padding-bottom:16px}
+.motion-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#3d3a33}
+.round-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#b8830e;white-space:nowrap}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:20px;align-items:stretch;margin-top:24px}
+.speaker-card{border:1.5px solid #d8d0bc;background:#fffdf6;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.speaker-card.reverse{flex-direction:row-reverse;text-align:right}
+.speaker-card.speaking{border-color:#e3a41c;animation:glowpulse 2s infinite}
+.avatar{width:46px;height:46px;border-radius:50%;color:#faf5ea;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;flex-shrink:0}
+.pro-bg{background:#2c4fd0}
+.con-bg{background:#c22f3d}
+.pro-fg{color:#2c4fd0}
+.con-fg{color:#c22f3d}
+.speaker-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.1}
+.speaker-model{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8a8069}
+.speaker-pers{font-style:italic;font-size:12.5px;margin-top:2px}
+.stage-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.stage-status{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.16em;color:#8a8069;text-align:center}
+
+#debate-output{max-width:800px;margin:36px auto 0;display:flex;flex-direction:column;gap:22px}
+#debate-not-started{text-align:center;font-style:italic;color:#6b6455;padding:2rem 0}
+.entry{animation:rise .4s ease;max-width:88%}
+.entry .who{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.18em;margin-bottom:6px}
+.entry .text{font-size:16.5px;line-height:1.65}
+.entry.proDebater{align-self:flex-start}
+.entry.proDebater .who{color:#2c4fd0}
+.entry.proDebater .text{border-left:3px solid #2c4fd0;padding:0 16px}
+.entry.conDebater{align-self:flex-end}
+.entry.conDebater .who{color:#c22f3d}
+.entry.conDebater .text{border-right:3px solid #c22f3d;padding:0 16px}
+.entry.moderator{align-self:center;text-align:center}
+.entry.moderator .who{color:#8a8069}
+.entry.moderator .text{font-style:italic;color:#6b6455}
+
+.entry.verdict{align-self:center;width:100%;max-width:800px;border:1px solid #d8d0bc;background:#fffdf6;padding:28px 30px;margin-top:12px;text-align:center}
+.verdict-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#b8830e}
+.verdict-rule{width:52px;height:1.5px;background:#e3a41c;margin:14px auto}
+.verdict-winner{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1.05;margin:4px 0 24px}
+.score-grid{text-align:left}
+.score-head,.score-row,.score-total{display:grid;grid-template-columns:140px 1fr 1fr;gap:14px;align-items:center}
+.score-head{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#8a8069;border-bottom:1px solid #e4ddcb;padding-bottom:10px}
+.score-head .h-pro{color:#2c4fd0}
+.score-head .h-con{color:#c22f3d}
+.score-row{padding:13px 0;border-bottom:1px solid #efe9db;font-size:14px;color:#3d3a33}
+.bar-cell{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:7px;background:#eae4d4}
+.bar>div{height:7px}
+.bar.pro>div{background:#2c4fd0}
+.bar.con>div{background:#c22f3d}
+.bar-num{font-family:'IBM Plex Mono',monospace;font-size:12px;width:24px;text-align:right}
+.score-total{padding-top:14px;font-weight:600;font-size:14px}
+.score-total .tot{font-family:'Cormorant Garamond',serif;font-size:24px}
+.score-total .tot.pro{color:#2c4fd0}
+.score-total .tot.con{color:#c22f3d}
+
+.back-btn{align-self:center;margin-top:24px;background:transparent;border:1.5px solid #1d2340;color:#1d2340;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;letter-spacing:0.08em;padding:12px 40px;cursor:pointer}
+
+#human-input-panel{display:none;max-width:800px;margin:24px auto;border:1.5px solid #e3a41c;background:#fffdf6;padding:24px 28px;flex-direction:column;gap:14px;animation:rise .3s ease}
+#human-input-panel.visible{display:flex}
+.human-input-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#b8830e}
+#human-input-text{font-family:'Spectral',Georgia,serif;font-size:16px;padding:12px;border:1px solid #c9c1ad;background:#fff;resize:vertical;outline:none;color:#1c1a17}
+#human-input-text:focus{border-color:#e3a41c}
+.human-input-actions{display:flex;align-items:center;justify-content:space-between}
+.record-btn{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;padding:10px 20px;border:1.5px solid #c9c1ad;background:#fff;color:#5d5748;cursor:pointer}
+.record-btn.recording{border-color:#c22f3d;color:#c22f3d;animation:glowpulse 1.2s infinite}
+#human-submit-btn{padding:10px 32px;font-size:17px}
+
+@media (max-width:900px){
+  .arena{grid-template-columns:1fr}
+  .versus{display:none}
+  .officials{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr}
+  .stage-center{display:none}
+  .speaker-card.reverse{flex-direction:row;text-align:left}
+}

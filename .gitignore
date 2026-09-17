@@ -1,0 +1,26 @@
+# Target & Build Output
+target/
+bin/
+out/
+*.class
+*.jar
+*.war
+
+# IDE & Editor Files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS Generated Files & Logs
+.DS_Store
+._*
+*.log
+
+# Environment & Local Secrets
+.env
+.env.*
+application-local.properties
+application-local.yml

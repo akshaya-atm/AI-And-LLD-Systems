@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindClash — AI Debate Chamber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 240 96" width="80" height="32" aria-hidden="true">
+      <g transform="translate(14,4)" stroke="#8fa5f0" stroke-width="4" fill="rgba(143,165,240,0.18)" stroke-linejoin="round"><path d="M 88 54 C 94 44 93 30 83 23 C 76 13 60 9 48 12 C 34 7 19 14 14 26 C 6 34 6 48 13 56 C 15 63 21 67 27 67 C 25 76 32 83 41 82 C 47 87 57 85 60 78 C 67 76 74 73 78 68 C 83 65 86 60 88 54 Z"></path></g>
+      <g transform="translate(226,4) scale(-1,1)" stroke="#eb9a94" stroke-width="4" fill="rgba(235,154,148,0.18)" stroke-linejoin="round"><path d="M 88 54 C 94 44 93 30 83 23 C 76 13 60 9 48 12 C 34 7 19 14 14 26 C 6 34 6 48 13 56 C 15 63 21 67 27 67 C 25 76 32 83 41 82 C 47 87 57 85 60 78 C 67 76 74 73 78 68 C 83 65 86 60 88 54 Z"></path></g>
+      <path d="M 121 26 L 112 54 L 119 54 L 110 82 L 129 48 L 121 48 L 130 26 Z" fill="#e3a41c"></path>
+    </svg>
+    <span class="wordmark">MINDCLASH</span>
+  </div>
+  <span class="tagline">AI DEBATE CHAMBER</span>
+</header>
+
+<main id="setup-screen" class="container">
+  <div class="hero">
+    <svg viewBox="0 0 240 96" width="230" aria-label="Two minds clashing">
+      <g transform="translate(14,4)">
+        <path d="M 88 54 C 94 44 93 30 83 23 C 76 13 60 9 48 12 C 34 7 19 14 14 26 C 6 34 6 48 13 56 C 15 63 21 67 27 67 C 25 76 32 83 41 82 C 47 87 57 85 60 78 C 67 76 74 73 78 68 C 83 65 86 60 88 54 Z" stroke="#2c4fd0" stroke-width="2.6" fill="rgba(44,79,208,0.06)" stroke-linejoin="round"></path>
+        <g stroke="#2c4fd0" stroke-width="1.7" fill="none" opacity="0.6" stroke-linecap="round">
+          <path d="M 25 25 C 32 18 42 17 48 22"></path><path d="M 48 12 C 52 18 50 26 44 29"></path>
+          <path d="M 56 15 C 64 16 70 22 69 30"></path><path d="M 74 24 C 79 30 79 38 73 42"></path>
+          <path d="M 18 34 C 26 30 33 33 35 40"></path><path d="M 30 45 C 38 40 46 43 49 51"></path>
+          <path d="M 56 36 C 63 32 71 36 72 44"></path><path d="M 55 55 C 62 50 70 53 72 60"></path>
+          <path d="M 24 52 C 30 56 32 62 28 66"></path><path d="M 33 71 C 38 67 44 68 48 74"></path>
+          <path d="M 39 77 C 43 71 49 71 53 76"></path>
+        </g>
+      </g>
+      <g transform="translate(226,4) scale(-1,1)">
+        <path d="M 88 54 C 94 44 93 30 83 23 C 76 13 60 9 48 12 C 34 7 19 14 14 26 C 6 34 6 48 13 56 C 15 63 21 67 27 67 C 25 76 32 83 41 82 C 47 87 57 85 60 78 C 67 76 74 73 78 68 C 83 65 86 60 88 54 Z" stroke="#c22f3d" stroke-width="2.6" fill="rgba(194,47,61,0.06)" stroke-linejoin="round"></path>
+        <g stroke="#c22f3d" stroke-width="1.7" fill="none" opacity="0.6" stroke-linecap="round">
+          <path d="M 25 25 C 32 18 42 17 48 22"></path><path d="M 48 12 C 52 18 50 26 44 29"></path>
+          <path d="M 56 15 C 64 16 70 22 69 30"></path><path d="M 74 24 C 79 30 79 38 73 42"></path>
+          <path d="M 18 34 C 26 30 33 33 35 40"></path><path d="M 30 45 C 38 40 46 43 49 51"></path>
+          <path d="M 56 36 C 63 32 71 36 72 44"></path><path d="M 55 55 C 62 50 70 53 72 60"></path>
+          <path d="M 24 52 C 30 56 32 62 28 66"></path><path d="M 33 71 C 38 67 44 68 48 74"></path>
+          <path d="M 39 77 C 43 71 49 71 53 76"></path>
+        </g>
+      </g>
+      <path d="M 121 26 L 112 54 L 119 54 L 110 82 L 129 48 L 121 48 L 130 26 Z" fill="#e3a41c"></path>
+    </svg>
+    <h1>Two minds enter. One prevails.</h1>
+    <p class="sub">Assemble the chamber — a motion, two debaters, a moderator, and three judges.</p>
+  </div>
+
+  <div class="motion-block">
+    <div class="eyebrow">THE MOTION</div>
+    <input id="topic" type="text" placeholder="Enter a debate topic, e.g., Should AI be regulated like medicine?" required>
+  </div>
+
+  <div class="arena">
+    <section class="panel">
+      <div class="panel-head">
+        <span class="side-label">SELECT A DEBATER</span>
+        <span class="side-sub"><span class="pro">FOR</span> the motion · PRO</span>
+      </div>
+      <div class="debater-grid" id="pro-debater-grid"></div>
+      <div id="pro-debater-name-section" hidden>
+        <div class="eyebrow chip-label">YOUR NAME</div>
+        <input id="pro-debater-name" type="text" class="human-name-input" placeholder="Enter your name…">
+      </div>
+      <div id="pro-personality-section">
+        <div class="eyebrow chip-label">TEMPERAMENT</div>
+        <div class="chips" id="pro-personality-options"></div>
+      </div>
+    </section>
+    <div class="versus">
+      <div class="rule"></div>
+      <div class="vs">vs</div>
+      <div class="rule"></div>
+    </div>
+    <section class="panel">
+      <div class="panel-head">
+        <span class="side-label">SELECT A DEBATER</span>
+        <span class="side-sub"><span class="con">AGAINST</span> the motion · CON</span>
+      </div>
+      <div class="debater-grid" id="con-debater-grid"></div>
+      <div id="con-debater-name-section" hidden>
+        <div class="eyebrow chip-label">YOUR NAME</div>
+        <input id="con-debater-name" type="text" class="human-name-input" placeholder="Enter your name…">
+      </div>
+      <div id="con-personality-section">
+        <div class="eyebrow chip-label">TEMPERAMENT</div>
+        <div class="chips" id="con-personality-options"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="officials">
+    <section class="panel">
+      <div class="panel-head">
+        <span class="side-label">SELECT A MODERATOR</span>
+        <span class="side-sub">Introduces and closes the debate</span>
+      </div>
+      <select id="moderator-select"></select>
+      <div class="eyebrow chip-label">TEMPERAMENT</div>
+      <div class="chips" id="moderator-personality-options"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <span class="side-label">SELECT THREE JUDGES</span>
+        <span class="side-sub">Score the final debate</span>
+      </div>
+      <div class="judges">
+        <label><span class="judge-name">Judge I</span>   <select id="judge-1-select"></select></label>
+        <label><span class="judge-name">Judge II</span>  <select id="judge-2-select"></select></label>
+        <label><span class="judge-name">Judge III</span> <select id="judge-3-select"></select></label>
+      </div>
+    </section>
+  </div>
+
+  <div class="launch-row">
+    <div class="stepper">
+      <span class="eyebrow">ROUNDS</span>
+      <button type="button" id="rounds-minus">−</button>
+      <span id="rounds-value">3</span>
+      <button type="button" id="rounds-plus">+</button>
+    </div>
+    <button type="button" id="start-btn" class="primary" disabled>Start Debate</button>
+  </div>
+</main>
+
+<main id="debate-screen" class="container" hidden>
+  <div class="debate-topbar">
+    <div class="motion-quote" id="debate-motion"></div>
+    <div style="display:flex;align-items:center;gap:20px">
+      <span class="round-badge" id="round-badge">ROUND 1</span>
+      <button type="button" id="stop-debate-btn" class="back-btn" style="margin:0;padding:8px 20px;font-size:14px">✕ End Debate</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="speaker-card" id="proCard">
+      <div class="avatar pro-bg" id="proAvatar">P</div>
+      <div class="speaker-info">
+        <div class="speaker-name" id="proName"></div>
+        <div class="speaker-model" id="proModel"></div>
+        <div class="speaker-pers pro-fg" id="proPersonalityLabel"></div>
+      </div>
+    </div>
+    <div class="stage-center">
+      <svg viewBox="0 0 20 30" width="16"><path d="M 11 1 L 4 15 L 9 15 L 3 29 L 16 12 L 11 12 L 17 1 Z" fill="#e3a41c"></path></svg>
+      <div class="stage-status" id="stage-status">CONVENING…</div>
+    </div>
+    <div class="speaker-card reverse" id="conCard">
+      <div class="avatar con-bg" id="conAvatar">C</div>
+      <div class="speaker-info">
+        <div class="speaker-name" id="conName"></div>
+        <div class="speaker-model" id="conModel"></div>
+        <div class="speaker-pers con-fg" id="conPersonalityLabel"></div>
+      </div>
+    </div>
+  </div>
+  <div id="debate-output">
+    <div id="debate-not-started">Please wait… the debate will begin shortly.</div>
+  </div>
+  <div id="human-input-panel">
+    <div class="human-input-label" id="human-input-label"></div>
+    <textarea id="human-input-text" rows="3" placeholder="Type your argument…"></textarea>
+    <div class="human-input-actions">
+      <button type="button" id="human-record-btn" class="record-btn">🎙 Record</button>
+      <button type="button" id="human-submit-btn" class="primary">Submit →</button>
+    </div>
+  </div>
+</main>
+
+<script src="state.js"></script>
+<script src="setup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

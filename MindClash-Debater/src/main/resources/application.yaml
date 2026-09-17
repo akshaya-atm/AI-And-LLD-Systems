@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: MindClash
+llm:
+  base-url: https://api.groq.com/openai/v1
+  api-key: ${LLM_API_KEY:}
+
+transcription:
+  base-url: https://api.groq.com/openai/v1
+  api-key: ${TRANSCRIPTION_API_KEY:${LLM_API_KEY:}}
+  model: whisper-large-v3-turbo
+
+mindclash:
+  models:
+    - id: openai/gpt-oss-120b
+      label: GPT-OSS 120B · OpenAI
+      max-completion-tokens: 900
+      reasoning-effort: low
+    - id: openai/gpt-oss-20b
+      label: GPT-OSS 20B · OpenAI
+      max-completion-tokens: 900
+      reasoning-effort: low
+    - id: qwen/qwen3.6-27b
+      label: Qwen 3.6 27B · Alibaba
+      max-completion-tokens: 900
+      reasoning-effort: none
+
