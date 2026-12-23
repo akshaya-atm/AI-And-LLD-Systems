@@ -29,9 +29,9 @@ Four rules interact in ways that decide where responsibilities have to sit:
 
 ## Architecture
 
-### Four workers and a router
+### Command routing
 
-`HyperloopController` is the system's entry point. It parses a command and hands it to exactly one feature — it holds no logic of its own.
+`HyperloopController` parses console commands and delegates to four feature controllers. The network, booking queue and fleet stay in memory for the duration of the session.
 
 | Feature | Owns | Commands |
 |---|---|---|
@@ -42,11 +42,11 @@ Four rules interact in ways that decide where responsibilities have to sit:
 
 `INIT` is the only command touching two features, because it provisions both the network and the fleet.
 
-`passenger` is deliberately **not** in that table. A passenger performs no action and is never spoken to, so there is no command to handle and no one to render for. It is a single immutable data class with no Repo, Model, Controller, or View — carried inside a `Ticket`.
+`Passenger` is an immutable value object carried by a ticket.
 
 ### Layering
 
-Each feature is built from the same layers:
+The route, pod and booking features each own a repository. Dispatch coordinates the booking and pod models.
 
 | Layer | Responsibility | Constraint |
 |---|---|---|
@@ -55,9 +55,7 @@ Each feature is built from the same layers:
 | **Controller** | Sequences Model calls, hands results to the View, converts exceptions to messages | No business logic of its own |
 | **View** | Console I/O — prompts, formatting, error output | Passive; holds no reference to any Model |
 
-Two consequences are worth calling out, because they are what the layering buys:
-
-**No View can reach a Model.** Every Controller pulls data out of its Model and pushes it into its View by hand:
+Controllers coordinate the models and console views. For example, `BookingController` retrieves tickets in priority order and passes them to the view for display.
 
 ```java
 public void printBookings() {
@@ -66,24 +64,16 @@ public void printBookings() {
 }
 ```
 
-This is **MVP (Model-View-Presenter)**: the Presenter mediates every exchange between Model and View, and the View stays passive — no Model reference, no state, no logic beyond rendering what it is handed and reading raw input. (In MVC the View observes the Model directly; here it has no way to.)
-
-Passive views suit a command-driven console application. There is no persistent screen to keep in sync and no event loop, so output is inherently imperative — something happens, then something prints. A View subscribing to Model changes would be machinery with nothing to react to. What the arrangement buys instead is that a command's entire interaction is legible in one place, with nothing happening implicitly through a subscription. It also means replacing the console with a GUI or a test double is a matter of implementing render methods, without touching Model wiring.
-
-The classes are named `Controller` rather than `Presenter`, following the more common convention.
-
-**Dependencies only ever point downward.** Cross-feature composition happens Model to Model:
+The model dependencies show how booking and dispatch divide the work.
 
 ```
 BookingModel   -> BookingRepo, RouteModel, PricingStrategy
 DispatchModel  -> PodModel, BookingModel
 ```
 
-A Model never calls a Controller. Controllers exist to serve commands and drive views; nothing beneath them should need one. The single exception is `DispatchController -> PodController`, which hands the release thread something that can report a failure through a View.
-
 ### Composition root
 
-`App.java` is the only place the object graph is assembled. Every Repo, Model, View, and Controller is constructed there and injected through constructors:
+`App.java` assembles the feature controllers and passes the shared repositories to the models through their constructors.
 
 ```java
 BookingRepo bookingRepo = BookingRepo.getInstance();
@@ -92,7 +82,7 @@ BookingView bookingView = new BookingView();
 BookingController bookingController = new BookingController(bookingModel, bookingView);
 ```
 
-`BookingModel` receives its Repo rather than fetching it. The singleton lookup is confined to this one file, so no other class is hard-wired to a global.
+The console views and command loop share a single input reader through `ConsoleScanner.getInstance()`.
 
 ### Class diagram
 
@@ -443,83 +433,31 @@ Requires JDK 8 or later. No external dependencies.
 
 ## Design decisions
 
-### Two artifacts: the ticket and the boarding pass
+### Route and fare at purchase
 
-A **ticket** is what a passenger buys: destination, the route as priced at purchase, and the fare. A **boarding pass** is a ticket plus the pod carrying it — and can only exist once a pod has been assigned.
+`BookingModel` calls `RouteModel.findShortestRoute()` before issuing a ticket. Dijkstra’s algorithm finds the shortest path from the hub. If the destination is unreachable, the passenger can choose another station.
 
-Separating them is what lets booking and dispatch be genuinely different jobs rather than one class doing both. Booking needs the route and the pricing strategy; it never touches the fleet. Dispatch needs the fleet and the queue; it never looks at a route or a fare, because both were settled before it ran. `DispatchModel` ends up depending on exactly two things.
+The ticket keeps the route and fare quoted at purchase, even when new tracks shorten a later journey. `PricingStrategy` separates fare calculation from booking. The default rate is $0.50 per kilometre, with a 50% discount for children under 12 and a 30% discount for passengers aged 60 or older.
 
-The trade-off is that the fare is fixed at purchase. Adding routes later could create a shorter path, and an existing ticket will not be re-priced — the passenger paid what the journey cost when they bought it.
+### Boarding by age and destination
 
-### Rejecting impossible journeys at the counter
+The oldest passenger in the queue determines the next pod’s destination. `BookingModel.takeBookingsFor()` fills seats in descending age order and returns tickets for other destinations to the priority queue. Equal ages have no guaranteed boarding order.
 
-A station existing in the network is not the same as being able to reach it: the graph can hold disconnected pieces. So `findShortestRoute` is the single gate — booking calls it, and a ticket only exists if it returns. One traversal answers both *"is there a path?"* and *"how far?"*, and the fare falls out of the distance.
+In the demo, Raj (65) has the highest priority, so the pod heads to C. Ann (30) and Tom (8) board with him. Sam (45) keeps his ticket for D, even though the pod has a spare seat.
 
-This makes a whole class of failure impossible rather than survivable. A booked passenger always has a route, so dispatch has no unreachable-destination case to handle, no cleanup path for stranded passengers, and no need to tell two different dispatch failures apart.
+`PRINT_Q` polls the queue into a list and reinserts the tickets. This displays boarding priority because a Java `PriorityQueue` iterator visits elements in heap order.
 
-A second rule backs the guarantee: the first batch of routes must connect the hub to the network, and edges are only ever added, never removed. So a destination reachable when the ticket was sold is still reachable when the pod departs.
+### Dispatch and pod release
 
-### Packaging by feature, not by layer
-
-The alternative — `repos/`, `models/`, `controllers/`, `views/` — groups together classes that rarely change together and separates classes that always do. Adding a discount tier here touches only `booking/pricing/`; changing how pods are chosen touches only `pod/`. Feature packaging also makes the dependency rule visible: a cross-feature import is obvious in the import list.
-
-### Singletons injected, not looked up
-
-`RoutesRepo`, `PodRepo`, `BookingRepo`, and `ConsoleScanner` are singletons because each represents something genuinely single-instance per session: one network graph, one physical fleet, one queue of sold tickets, one `System.in` reader. (`ConsoleScanner` in particular exists because multiple `Scanner` instances wrapping `System.in` steal buffered input from each other — a real bug this avoids.)
-
-The important part is that `getInstance()` is called **only in `App.java`**. Consumers declare their dependency as a constructor parameter, so they are coupled to the Repo's *type* rather than to its global accessor. This keeps the dependency direction correct, though it stops short of full testability — see *Limitations*.
-
-### Strategy for pricing
-
-Fare rules are the part of a booking system most likely to change: promotional rates, off-peak pricing, group discounts. `PricingStrategy` is an interface with a single method, and `BookingModel` holds only the interface type. A flat-rate or distance-tiered implementation can be substituted in `App.java` without booking logic changing at all.
-
-Its signature — `calculateFare(distanceKm, age)` — deliberately covers per-passenger rules only. Group-level rules such as "four travelling together get 10% off" would need the interface to take the whole group, and are out of scope by design: fares here are quoted one passenger at a time.
-
-### Committing the pod last
-
-Inside `dispatchNextPod`, the pod is located first but **marked `DISPATCHED` only after** the group has boarded:
-
-```java
-String podId = podModel.findAvailablePodId();                              // locate
-List<Ticket> boarding = bookingModel.takeBookingsFor(destination, capacity); // fill
-podModel.markDispatched(podId);                                            // commit
-```
-
-If a pod were marked dispatched at the moment it was found and any later step threw, it would sit in `DISPATCHED` forever with no `PodReleaseTask` scheduled to free it — a fleet that silently shrinks. Splitting "find" from "commit" removes that failure mode without needing rollback logic.
-
-### Sorted reads without corrupting the queue
-
-`PriorityQueue` guarantees only that `peek()` returns the smallest element — **its iterator returns heap order, not sorted order**. So `PRINT_Q` cannot simply iterate. `BookingModel.getBookings()` drains the queue into a list and then re-adds every element.
-
-The alternative is copying the heap and draining the copy, which avoids mutating live state. That version was rejected because building the copy requires knowing the queue is a heap and how it is ordered — knowledge that belongs to the Model, not the Repo, whose job is storage. The same drain-and-restore technique appears in `takeBookingsFor`, so both sorted operations use one approach at one layer. The cost is real and accepted: `2n log n` instead of `n log n`, and temporary mutation of shared state.
-
-### Exceptions for business rules, handled centrally
-
-Models throw `IllegalArgumentException` for invalid input and `IllegalStateException` for impossible operations, rather than returning null or sentinel values. `HyperloopController` catches everything in one place so no command can crash the loop, and `BookingController` catches `IllegalArgumentException` inside its prompt loop so a bad destination is re-asked rather than aborting the command.
-
----
+`DispatchModel` finds an available pod, selects the boarding group and marks the pod as dispatched. Each boarding pass pairs a ticket with the assigned pod.
 
 ## Concurrency model
 
-Concurrency here is narrow and deliberate: **exactly one background thread per dispatched pod**, doing exactly one thing.
+The **main thread** processes bookings and dispatches sequentially. It owns the ticket queue and performs both pod selection and assignment.
 
-`DispatchController` hands a `PodReleaseTask` to a new `Thread` after printing boarding passes. The task sleeps 3 seconds — standing in for travel time — then calls `PodController.releasePod(podId)`. The command loop returns to accepting input immediately, so pods return to the fleet while the user is doing something else.
+Each dispatched pod has a **background release thread**. After three seconds of simulated travel, `PodReleaseTask` returns the pod to the fleet while the console remains available for new commands.
 
-Three specific things make this safe:
-
-- **`PodRepo`'s inventory is a `Collections.synchronizedMap`**, and its availability scan holds an explicit `synchronized (podInventory)` block, since iterating a synchronized map is not atomic under the wrapper alone.
-- **Only the main thread ever dispatches.** `findAvailablePodId()` followed by `markDispatched()` is a check-then-act sequence and is *not* atomic. It is safe today because the background thread only ever moves pods `DISPATCHED -> AVAILABLE`, never the reverse. If dispatch itself were ever parallelised, this pair would need to become a single atomic reserve operation — this is the first thing that would break under concurrent booking.
-- **Lazy `getInstance()` is unsynchronized**, which would normally be a double-checked-locking bug. It is safe here only because every singleton is instantiated in `App.main` during wiring, before any thread is spawned.
-
-`BookingRepo`'s `PriorityQueue` has no synchronization at all, which is correct given it is touched exclusively from the main thread — but it is the reason booking operations must stay off background threads.
-
----
-
-## Limitations and next steps
-
-1. **Repos cannot be substituted in tests.** Private constructors mean no fake or in-memory double can be passed in, so Models cannot currently be unit-tested in isolation. Extracting a repository interface per feature would fix this without disturbing the composition root.
-2. **Fares are never re-priced.** A ticket keeps the route and fare it was sold with. If `ADD_ROUTES` later creates a shorter path, existing bookings do not benefit. Deliberate, but a real system would need a policy for it.
-3. **No persistence.** All state lives in memory and is lost on exit.
+`PodRepo` shares fleet status through a synchronized map. It holds the map lock while scanning for an available pod. Only the main thread assigns pods, so two dispatch commands cannot select the same pod concurrently.
 
 ---
 

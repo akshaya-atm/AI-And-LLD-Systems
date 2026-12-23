@@ -1,6 +1,6 @@
 # 🤖 AI & 🏗️ LLD Systems Repository
 
-Welcome to the **AI & LLD Systems Repository** — a curated monorepo featuring production-grade **Autonomous AI Multi-Agent Systems** and **High-Concurrency Low-Level Design (LLD)** backend engines.
+Two Java projects explore multi-agent AI and low-level design. MindClash coordinates live debates. Hyperloop models passenger booking, routing and pod dispatch.
 
 ---
 
@@ -8,39 +8,34 @@ Welcome to the **AI & LLD Systems Repository** — a curated monorepo featuring 
 
 | Project Name | Architecture Category | Primary Tech Stack | Key Engineering Highlights |
 | :--- | :--- | :--- | :--- |
-| [**🤖 MindClash Debater**](./MindClash-Debater) | Multi-Agent AI Simulation | `Java 25`, `Spring Boot 4`, `OpenAI Java SDK`, `SSE Streaming` | Round-based debate orchestration, automated judge scoring matrix, SSE event streaming |
-| [**🚅 Hyperloop Booking System**](./HyperloopBookingSystem) | High-Concurrency LLD Engine | `Java 11+`, `Multithreading`, `SCAN Algorithm`, `OOP Patterns` | Dynamic route scheduling, thread-safe seat locking, SCAN algorithm allocation |
+| [**🤖 MindClash Debater**](./MindClash-Debater/README.md) | Multi-Agent AI Simulation | `Java 25`, `Spring Boot 4`, `OpenAI Java SDK`, `SSE Streaming` | Round-based debate orchestration, automated judge scoring matrix, SSE event streaming |
+| [**🚅 Hyperloop Booking System**](./HyperloopBookingSystem) | Transit simulation | `Java 11+`, `PriorityQueue`, `Threads` | Dijkstra’s algorithm, age-priority boarding, destination grouping and asynchronous pod release |
 
 ---
 
-## 1. 🤖 [MindClash Debater](./MindClash-Debater)
+## 1. 🤖 [MindClash Debater](./MindClash-Debater/README.md)
 
-An autonomous multi-agent AI debate simulation engine built in **Spring Boot 4** and **Java 25**. `MindClash` simulates structured, multi-turn debates between AI personas with real-time streaming feedback and automated judge evaluation.
+MindClash runs debates between human and AI speakers. A moderator introduces the topic and three AI judges score the transcript across six criteria. Server-Sent Events deliver completed arguments, human turn prompts and the verdict to the browser.
 
-### Core Features:
-- **Round-Based Debate Orchestrator**: Manages turn-taking, argument rebuttal cycles, and context history across multiple AI debaters.
-- **Automated Judge & Scoring Engine**: Evaluates argument logic, coherence, and rebuttal strength using configured scoring prompts.
-- **Server-Sent Events (SSE) Streaming**: Streams live AI thought processes and argument output to the client in real-time.
-- **Provider Abstraction**: Modular integration with `openai-java` SDK (v4.41.0) and extensible provider interfaces.
+[Explore the architecture, debate workflow and setup](./MindClash-Debater/README.md)
 
 ---
 
 ## 2. 🚅 [Hyperloop Booking System](./HyperloopBookingSystem)
 
-A high-concurrency ticket reservation and seat allocation engine designed using **Low-Level Design (LLD)** principles and object-oriented patterns in **Java 11+**.
+A Java-based Hyperloop booking simulator combining Dijkstra’s shortest-path routing, priority-based passenger boarding, destination-based grouping and asynchronous pod fleet management.
 
-### Core Features:
-- **Concurrent Seat Matrix Locking**: Thread-safe seat allocation preventing double-booking race conditions during high-volume booking requests.
-- **SCAN Route Scheduling**: Efficient station-to-station route calculation using modified SCAN elevator scheduling algorithms.
-- **Extensible OOP Design**: Modular separation of `SeatMapManager`, `RouteCalculator`, `BookingService`, and `PassengerNotifier`.
+At booking, the system finds the shortest route and calculates the fare. At dispatch, the oldest waiting passenger determines the pod’s destination. Other passengers going there board in age order until the pod fills. A background thread returns the pod to the fleet after the trip.
+
+[Explore the design, command flows and demo](./HyperloopBookingSystem/README.md)
 
 ---
 
 ## 🛠️ Build & Setup Instructions
 
 ### Prerequisites
-- **Java 17+** (Java 25 recommended for MindClash)
-- **Maven 3.8+**
+- **JDK 25** for MindClash
+- **Maven 3.9**
 
 ### Building Subprojects
 
@@ -51,14 +46,10 @@ cd AI-And-LLD-Systems
 
 # Build MindClash Debater
 cd MindClash-Debater
-./mvnw clean install
+mvn clean package
 
-# Build Hyperloop Booking System
+# Build and run Hyperloop Booking System
 cd ../HyperloopBookingSystem
-javac src/**/*.java
+javac -d bin -sourcepath src src/App.java
+java -cp bin App
 ```
-
----
-
-## 📄 License
-Distributed under the MIT License. See `LICENSE` for more information.
